@@ -55,3 +55,6 @@ See screenshots folder for Postman test results.
 
 ## 8. Author
 Shaik Latheef
+
+## Architecture Diagram
+![Architecture](docs/architecture.png)
