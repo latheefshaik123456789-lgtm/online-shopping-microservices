@@ -4,18 +4,30 @@
 **Tech Stack:** Java 17, Spring Boot 3.3.4, Spring Cloud 2023.0.3, MySQL 8, Docker, Postman
 
 ## 1. Introduction
-Spring Boot Microservices architecture with 6 modules. Database-per-service, Eureka discovery, API Gateway routing, OpenFeign inter-service communication.
+Spring Boot Microservices with 6 modules: database-per-service, Eureka discovery, API Gateway, OpenFeign.
 
 ## 2. Architecture
-Client (Postman) -> API Gateway (:8080) -> User (:8081), Product (:8082), Order (:8083), Payment (:8084). All register with Eureka (:8761).
+Postman -> API Gateway (8080) -> User (8081), Product (8082), Order (8083), Payment (8084). All register with Eureka (8761).
 
 ## 3. Modules
-### Eureka Server (8761) - Service discovery. Dashboard: http://localhost:8761
-### API Gateway (8080) - Routes /api/users/**, /api/products/**, /api/orders/**, /api/payments/** using lb://
-### User Service (8081, user_db) - POST /api/users/register, GET /api/users, GET /api/users/{id}, PUT /api/users/{id}, DELETE /api/users/{id}
-### Product Service (8082, product_db) - POST /api/products, GET /api/products, GET /api/products/{id}, PUT /api/products/{id}, DELETE /api/products/{id}, GET /api/products/search?name=..., GET /api/products/category/{category}
-### Order Service (8083, order_db) - POST /api/orders (Feign: validate user + fetch price + compute total), GET /api/orders, GET /api/orders/{id}, GET /api/orders/user/{userId}, PUT /api/orders/{id}/status?status=PAID, DELETE /api/orders/{id}
-### Payment Service (8084, payment_db) - POST /api/payments/process, GET /api/payments, GET /api/payments/{id}, GET /api/payments/order/{orderId}
+
+### Eureka Server (8761)
+Service discovery. Dashboard: http://localhost:8761 (local only)
+
+### API Gateway (8080)
+Routes /api/users/**, /api/products/**, /api/orders/**, /api/payments/** using lb://
+
+### User Service (8081, user_db)
+POST /api/users/register, GET /api/users, GET /api/users/{id}, PUT /api/users/{id}, DELETE /api/users/{id}
+
+### Product Service (8082, product_db)
+POST /api/products, GET /api/products, GET /api/products/{id}, PUT /api/products/{id}, DELETE /api/products/{id}, GET /api/products/search?name=..., GET /api/products/category/{category}
+
+### Order Service (8083, order_db)
+POST /api/orders (Feign validates user and computes total), GET /api/orders, GET /api/orders/{id}, GET /api/orders/user/{userId}, PUT /api/orders/{id}/status?status=PAID, DELETE /api/orders/{id}
+
+### Payment Service (8084, payment_db)
+POST /api/payments/process, GET /api/payments, GET /api/payments/{id}, GET /api/payments/order/{orderId}
 
 ## 4. Database Schema
 See sql/schema.sql
@@ -30,7 +42,8 @@ See sql/schema.sql
 7. Gateway: cd api-gateway && mvn spring-boot:run
 
 ## 6. Testing
-All API calls via Gateway: http://localhost:8080/api/...
+All API calls via Gateway: http://localhost:8080/api/... (local URLs, only work when services run)
+See screenshots folder for Postman test results.
 
 ## 7. Highlights
 - Eureka service discovery
